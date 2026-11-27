@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090709">
+<title>صيد النجوم | STAR HUNT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#090709;--panel:#130d11;--panel2:#1b1017;--wine:#8e173d;--wine2:#c02b59;
+  --pink:#f05b86;--text:#fff4f7;--muted:#b99da8;--line:rgba(240,91,134,.18);
+  --gold:#ffd27a;--blue:#9ddcff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+body{min-height:100vh;overflow-x:hidden;background:
+ radial-gradient(ellipse at 12% 12%,rgba(142,23,61,.18),transparent 34%),
+ radial-gradient(ellipse at 88% 85%,rgba(95,12,43,.17),transparent 36%),#090709}
+button,input{font:inherit}
+button{cursor:pointer}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px}
+.screen.active{display:flex;animation:screenIn .45s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.shell{width:min(100%,980px);position:relative}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px}
+.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#c02b59,#571027);box-shadow:0 8px 28px #8e173d55;font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;direction:ltr}
+.pill{border:1px solid var(--line);background:#160d12;border-radius:999px;padding:7px 13px;color:#d9b9c5;font-size:12px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+.card{background:linear-gradient(145deg,rgba(34,17,26,.96),rgba(17,11,15,.97));border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 70px #0008,inset 0 1px #ffffff08}
+.intro{padding:34px;position:relative;overflow:hidden}
+.intro:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#9e1945;filter:blur(100px);opacity:.18;left:-100px;bottom:-150px;pointer-events:none}
+.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.15;margin:12px 0 14px;font-weight:900}
+h1 span{color:var(--pink);text-shadow:0 0 28px #d52d654d}
+.desc{color:var(--muted);line-height:2;font-size:14px;max-width:440px}
+.star-showcase{min-height:300px;display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;width:245px;height:245px;border:1px solid #b52b5840;border-radius:50%;animation:spin 24s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:8px;height:8px;background:var(--pink);border-radius:50%;box-shadow:0 0 18px var(--pink);top:26px;left:25px}
+.orbit:after{top:auto;left:auto;bottom:24px;right:35px;width:5px;height:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigstar{width:150px;filter:drop-shadow(0 0 18px #d52d65aa);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(5deg)}}
+.mini-star{position:absolute;opacity:.9;filter:drop-shadow(0 0 9px currentColor);animation:twinkle 2s ease-in-out infinite}
+.mini-star:nth-child(2){top:18%;left:20%;color:#ffb6c9}
+.mini-star:nth-child(3){bottom:18%;right:18%;color:#ffd27a;animation-delay:.5s}
+.mini-star:nth-child(4){top:22%;right:17%;color:#f05b86;animation-delay:1s}
+@keyframes twinkle{50%{transform:scale(.65) rotate(35deg);opacity:.35}}
+.settings{padding:26px}
+.section-title{font-size:17px;font-weight:800;margin:0 0 18px}
+.setting{margin:0 0 20px}
+.setting-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:13px}
+.setting-head strong{color:#ffe3eb}
+.value{color:var(--pink);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{flex:1;min-width:80px;border:1px solid #ffffff12;background:#0d090c;color:#cbb3bd;border-radius:12px;padding:10px 8px;font-size:12px;transition:.2s}
+.choice.selected{background:#511327;border-color:#c02b59;color:#fff;box-shadow:0 0 18px #8e173d33}
+.sound-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff10;padding-top:14px;color:#ddc5ce;font-size:13px}
+.switch{width:46px;height:26px;border-radius:99px;border:0;background:#49313b;padding:3px;transition:.2s}
+.switch:before{content:"";display:block;width:20px;height:20px;background:#f8eaf0;border-radius:50%;transition:.2s}
+.switch.on{background:var(--wine2)}
+.switch.on:before{transform:translateX(-20px)}
+.primary{width:100%;border:0;border-radius:14px;padding:14px 18px;margin-top:20px;color:white;font-weight:900;background:linear-gradient(110deg,#7c1236,#c02b59);box-shadow:0 10px 28px #8e173d55;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px #c02b5955}
+.primary:active{transform:scale(.98)}
+/* game */
+.game-shell{width:min(100%,1050px)}
+.game-head{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.hud{padding:12px 15px;border-radius:16px;background:#170e13;border:1px solid var(--line);text-align:center}
+.hud label{display:block;font-size:11px;color:var(--muted)}
+.hud b{display:block;font-size:23px;line-height:1.5}
+.hud b.pop{animation:pop .22s ease}
+@keyframes pop{50%{transform:scale(1.22);color:var(--pink)}}
+.arena-card{padding:12px;position:relative}
+.arena-top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 12px;color:var(--muted);font-size:12px}
+.arena{height:min(62vh,570px);min-height:360px;position:relative;overflow:hidden;border-radius:18px;border:1px solid #9e214b55;
+ background:radial-gradient(circle at 50% 50%,#2a101c 0%,#160b12 48%,#0c080b 100%);
+ background-image:radial-gradient(1px 1px at 10% 20%,#ffffff88 50%,transparent 100%),radial-gradient(1px 1px at 80% 30%,#ffffff66 50%,transparent 100%),radial-gradient(1px 1px at 40% 80%,#ffffff55 50%,transparent 100%),radial-gradient(ellipse at center,#28101b,#0c080b 72%);
+}
+.arena:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#ffffff08 50%,transparent 50.2%);background-size:70px 70px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+.star{position:absolute;display:grid;place-items:center;border:0;background:transparent;padding:0;user-select:none;touch-action:manipulation;filter:drop-shadow(0 0 10px var(--glow));animation:starEnter .38s cubic-bezier(.15,.85,.25,1.5) both,starFloat 2.8s ease-in-out infinite;z-index:2}
+.star svg{width:100%;height:100%;overflow:visible}
+@keyframes starEnter{from{opacity:0;transform:scale(.1) rotate(-65deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes starFloat{50%{translate:0 -8px;rotate:7deg}}
+.star:active{transform:scale(.8)}
+.star.gold{--glow:#ffd27a}.star.blue{--glow:#8bdcff}.star.normal{--glow:#f05b86}
+.burst{position:absolute;pointer-events:none;z-index:5;width:8px;height:8px;border-radius:50%;background:var(--burst,#f05b86);box-shadow:0 0 14px var(--burst);animation:particle .65s ease-out forwards}
+@keyframes particle{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.float-score{position:absolute;z-index:6;color:#fff;font-weight:900;text-shadow:0 2px 12px #000;pointer-events:none;animation:scoreFly .8s ease-out forwards}
+@keyframes scoreFly{to{transform:translateY(-45px) scale(1.2);opacity:0}}
+.combo-banner{position:absolute;top:17px;left:50%;transform:translateX(-50%) scale(.7);opacity:0;color:#ffd27a;font-weight:900;font-size:19px;text-shadow:0 0 18px #ffd27a;pointer-events:none;z-index:7;white-space:nowrap}
+.combo-banner.show{animation:combo .75s ease both}
+@keyframes combo{15%{opacity:1;transform:translateX(-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.9) translateY(-22px)}}
+.game-controls{display:flex;gap:10px;margin-top:12px}
+.secondary{border:1px solid var(--line);background:#1a1016;color:#f2dce4;border-radius:12px;padding:10px 16px}
+.progress{height:5px;background:#32131f;border-radius:20px;overflow:hidden;flex:1;margin:auto}
+.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7c1236,#f05b86);transition:width .25s linear}
+.overlay{position:absolute;inset:12px;z-index:10;display:none;place-items:center;background:#080508d9;backdrop-filter:blur(9px);border-radius:18px}
+.overlay.show{display:grid;animation:screenIn .3s ease}
+.result{width:min(90%,390px);padding:28px;text-align:center;background:linear-gradient(145deg,#26101b,#110a0f);border:1px solid #a52b5155;border-radius:24px;box-shadow:0 20px 60px #0009}
+.result-icon{font-size:42px;filter:drop-shadow(0 0 14px #d52d65)}
+.result h2{font-size:27px;margin:8px 0}
+.result p{color:var(--muted);font-size:13px}
+.result-score{font-size:40px;font-weight:900;color:var(--pink)}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .screen{padding:15px}.hero{grid-template-columns:1fr}.intro{padding:24px}.star-showcase{min-height:180px}.bigstar{width:110px}.orbit{width:170px;height:170px}
+ .settings{padding:21px}.game-head{grid-template-columns:repeat(2,1fr);gap:8px}.hud{padding:8px}.hud b{font-size:20px}
+ .arena{height:58vh;min-height:340px}.topline{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section id="setupScreen" class="screen active">
+ <div class="shell">
+  <div class="topline">
+   <div class="brand"><div class="brand-mark">✦</div><div>STAR HUNT<small>COLLECT THE GLOW</small></div></div>
+   <div class="pill">✧ لعبة جمع النجوم</div>
+  </div>
+  <div class="hero">
+   <div class="card intro">
+    <div class="eyebrow"></div>
+    <h1>اصطاد<br><span>النجوم!</span></h1>
+    <p class="desc"></p>
+    <div class="star-showcase">
+     <div class="orbit"></div>
+     <span class="mini-star">✦</span><span class="mini-star">✧</span><span class="mini-star">✦</span>
+     <svg class="bigstar" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".42" stop-color="#ffb84f"/><stop offset="1" stop-color="#d34a35"/></linearGradient></defs><path d="M50 4 62 36 96 38 70 59 79 92 50 73 21 92 30 59 4 38 38 36Z" fill="url(#heroGrad)" stroke="#fff0c9" stroke-width="2"/></svg>
+    </div>
+   </div>
+   <div class="card settings">
+    <h2 class="section-title">إعدادات الجولة <span style="color:var(--pink)">✧</span></h2>
+    <div class="setting">
+     <div class="setting-head"><label for="duration">مدة الجولة</label><strong class="value"><span id="durationValue">30</span> ثانية</strong></div>
+     <input id="duration" type="range" min="15" max="90" step="5" value="30">
+     <div class="hint">اختر الوقت المناسب لك.</div>
+    </div>
+    <div class="setting">
+     <div class="setting-head"><label for="spawnRate">سرعة ظهور النجوم</label><strong class="value" id="speedValue">متوسطة</strong></div>
+     <input id="spawnRate" type="range" min="500" max="1800" step="100" value="1100">
+     <div class="hint">كلما قلّ الرقم ظهرت النجوم بشكل أسرع.</div>
+    </div>
+    <div class="setting">
+     <div class="setting-head"><span>مستوى الصعوبة</span></div>
+     <div class="choices" id="difficulty">
+      <button class="choice" data-level="easy">سهل</button>
+      <button class="choice selected" data-level="normal">متوسط</button>
+      <button class="choice" data-level="hard">صعب</button>
+     </div>
+    </div>
+    <div class="sound-row"><span>المؤثرات الصوتية</span><button id="soundToggle" class="switch on" aria-label="تشغيل الصوت" aria-pressed="true"></button></div>
+    <button id="startBtn" class="primary">ابدأ اللعب <span>←</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="gameScreen" class="screen">
+ <div class="game-shell">
+  <div class="topline">
+   <div class="brand"><div class="brand-mark">✦</div><div>STAR HUNT<small>THE HUNT IS ON</small></div></div>
+   <button id="backBtn" class="secondary">← الإعدادات</button>
+  </div>
+  <div class="game-head">
+   <div class="hud"><label>الوقت المتبقي</label><b id="time">30</b></div>
+   <div class="hud"><label>النقاط</label><b id="score">0</b></div>
+   <div class="hud"><label>أفضل نتيجة</label><b id="best">0</b></div>
+   <div class="hud"><label>سلسلة النقرات</label><b id="combo">×0</b></div>
+  </div>
+  <div class="card arena-card">
+   <div class="arena-top"><span id="statusText">التقط النجوم قبل اختفائها</span><div class="progress"><span id="timeBar"></span></div></div>
+   <div id="arena" class="arena"><div id="comboBanner" class="combo-banner">COMBO!</div></div>
+   <div class="overlay" id="resultOverlay">
+    <div class="result">
+     <div class="result-icon">✦</div><h2 id="resultTitle">انتهت الجولة!</h2>
+     <p>نقاطك في هذه الجولة</p><div class="result-score" id="finalScore">0</div>
+     <p id="recordText"></p>
+     <button id="againBtn" class="primary">جولة جديدة</button>
+     <button id="menuBtn" class="secondary" style="width:100%;margin-top:9px">العودة للإعدادات</button>
+    </div>
+   </div>
+  </div>
+  <div class="game-controls">
+   <button id="pauseBtn" class="secondary">Ⅱ إيقاف مؤقت</button>
+   <button id="restartBtn" class="secondary">↻ إعادة الجولة</button>
+   <div class="hint" style="margin:auto 4px">اضغط النجوم بسرعة</div>
+  </div>
+ </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const setupScreen=$('setupScreen'),gameScreen=$('gameScreen'),arena=$('arena');
+let duration=30,spawnDelay=1100,difficulty='normal',soundOn=true;
+let score=0,best=Number(localStorage.getItem('star_hunt_best')||0),remaining=30;
+let playing=false,paused=false,gameTimer=null,spawnTimer=null,combo=0,lastHit=0,roundStart=0;
+let audioCtx=null;
+$('best').textContent=best;
+
+function showScreen(which){
+ setupScreen.classList.toggle('active',which==='setup');
+ gameScreen.classList.toggle('active',which==='game');
+}
+function updateSpeed(){
+ const v=Number($('spawnRate').value);
+ $('speedValue').textContent=v<800?'سريع جداً':v<1100?'سريع':v<1500?'متوسطة':'بطيئ';
+}
+$('duration').addEventListener('input',e=>{$('durationValue').textContent=e.target.value});
+$('spawnRate').addEventListener('input',updateSpeed);
+$('difficulty').addEventListener('click',e=>{
+ const b=e.target.closest('[data-level]');if(!b)return;
+ difficulty=b.dataset.level;
+ document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));
+});
+$('soundToggle').addEventListener('click',()=>{
+ soundOn=!soundOn;$('soundToggle').classList.toggle('on',soundOn);
+ $('soundToggle').setAttribute('aria-pressed',String(soundOn));
+});
+function tone(freq=500,duration=.08,type='sine',volume=.045){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function soundCollect(rarity){
+ if(rarity==='gold'){tone(880,.13,'triangle',.07);setTimeout(()=>tone(1320,.16,'sine',.045),65)}
+ else if(rarity==='blue'){tone(740,.1,'sine',.05);setTimeout(()=>tone(980,.1,'sine',.035),45)}
+ else tone(520+Math.random()*180,.07,'triangle',.04);
+}
+function rand(a,b){return Math.random()*(b-a)+a}
+function starSvg(kind){
+ const colors=kind==='gold'?['#fff0b8','#ffbd55','#d94b36']:kind==='blue'?['#e2faff','#72d6ff','#3977bd']:['#ffe3ed','#f05b86','#9b1745'];
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g${Math.random().toString(36).slice(2)}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${colors[0]}"/><stop offset=".48" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient></defs><path d="M50 4 62 36 96 38 70 59 79 92 50 73 21 92 30 59 4 38 38 36Z" fill="${colors[1]}" stroke="${colors[0]}" stroke-width="3" stroke-linejoin="round"/><path d="M50 15 60 41 87 42 66 58 73 83 50 68 27 83 34 58 13 42 40 41Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></svg>`;
+}
+function createStar(){
+ if(!playing||paused)return;
+ const star=document.createElement('button');star.className='star';
+ const roll=Math.random(),kind=roll<.10?'gold':roll<.25?'blue':'normal';
+ const size=Math.round(rand(39,67));
+ star.classList.add(kind);star.style.width=size+'px';star.style.height=size+'px';
+ star.style.left=rand(3,Math.max(4,arena.clientWidth-size-3))+'px';
+ star.style.top=rand(3,Math.max(4,arena.clientHeight-size-3))+'px';
+ star.innerHTML=starSvg(kind);star.setAttribute('aria-label','التقط النجمة');
+ const lifetime=difficulty==='hard'?1050:difficulty==='easy'?2400:1750;
+ const expiry=setTimeout(()=>{if(star.isConnected){star.remove();combo=0;$('combo').textContent='×0'}},rand(lifetime*.7,lifetime*1.25));
+ star.addEventListener('pointerdown',e=>{
+  e.preventDefault();if(!playing||paused||!star.isConnected)return;
+  clearTimeout(expiry);
+  const rect=star.getBoundingClientRect(),parent=arena.getBoundingClientRect();
+  const x=rect.left-parent.left+size/2,y=rect.top-parent.top+size/2;
+  const now=Date.now();combo=now-lastHit<1250?combo+1:1;lastHit=now;
+  const base=kind==='gold'?100:kind==='blue'?35:10;
+  const multiplier=Math.min(5,1+Math.floor((combo-1)/5));
+  const gain=base*multiplier;score+=gain;
+  $('score').textContent=score;$('combo').textContent='×'+combo;
+  $('score').classList.remove('pop');void $('score').offsetWidth;$('score').classList.add('pop');
+  if(combo>1&&combo%5===0){$('comboBanner').textContent='COMBO ×'+combo+'!';$('comboBanner').classList.remove('show');void $('comboBanner').offsetWidth;$('comboBanner').classList.add('show');tone(980,.14,'triangle',.06)}
+  floatScore(x,y,'+'+gain,kind==='gold'?'#ffd27a':kind==='blue'?'#9ddcff':'#ff8bad');
+  burst(x,y,kind==='gold'?'#ffd27a':kind==='blue'?'#9ddcff':'#f05b86');
+  soundCollect(kind);star.remove();
+ });
+ arena.appendChild(star);
+}
+function burst(x,y,color){
+ for(let i=0;i<13;i++){
+  const p=document.createElement('i');p.className='burst';p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--burst',color);
+  const a=Math.PI*2*i/13+rand(-.2,.2),d=rand(24,76);
+  p.style.setProperty('--tx',Math.cos(a)*d+'px');p.style.setProperty('--ty',Math.sin(a)*d+'px');
+  arena.appendChild(p);setTimeout(()=>p.remove(),700);
+ }
+ const ring=document.createElement('i');ring.style.cssText=`position:absolute;left:${x-5}px;top:${y-5}px;width:10px;height:10px;border:2px solid ${color};border-radius:50%;pointer-events:none;z-index:4;animation:ring .42s ease-out forwards`;
+ arena.appendChild(ring);setTimeout(()=>ring.remove(),450);
+}
+function floatScore(x,y,text,color){
+ const el=document.createElement('div');el.className='float-score';el.textContent=text;el.style.left=x+'px';el.style.top=y+'px';el.style.color=color;arena.appendChild(el);setTimeout(()=>el.remove(),850);
+}
+const style=document.createElement('style');style.textContent='@keyframes ring{to{transform:scale(7);opacity:0}}';document.head.appendChild(style);
+function spawnLoop(){
+ if(!playing||paused)return;
+ createStar();
+ const ramp=Math.max(.58,1-(Date.now()-roundStart)/1000/(duration*1.8));
+ spawnTimer=setTimeout(spawnLoop,Math.max(330,spawnDelay*ramp));
+}
+function startGame(){
+ clearTimers();duration=Number($('duration').value);spawnDelay=Number($('spawnRate').value);
+ remaining=duration;score=0;combo=0;lastHit=0;playing=true;paused=false;roundStart=Date.now();
+ $('time').textContent=remaining;$('score').textContent='0';$('combo').textContent='×0';$('timeBar').style.width='100%';
+ $('pauseBtn').textContent='Ⅱ إيقاف مؤقت';$('resultOverlay').classList.remove('show');
+ arena.querySelectorAll('.star,.burst,.float-score').forEach(e=>e.remove());
+ $('statusText').textContent='التقط النجوم قبل اختفائها';showScreen('game');
+ tone(660,.09,'sine',.04);spawnLoop();
+ gameTimer=setInterval(()=>{
+  if(paused||!playing)return;
+  remaining--; $('time').textContent=remaining;
+  $('timeBar').style.width=(remaining/duration*100)+'%';
+  if(remaining<=5&&remaining>0)tone(380,.07,'square',.025);
+  if(remaining<=0)endGame();
+ },1000);
+}
+function clearTimers(){if(gameTimer)clearInterval(gameTimer);if(spawnTimer)clearTimeout(spawnTimer);gameTimer=spawnTimer=null}
+function pauseGame(){
+ if(!playing)return;paused=!paused;
+ $('pauseBtn').textContent=paused?'▶ استئناف':'Ⅱ إيقاف مؤقت';
+ $('statusText').textContent=paused?'اللعبة متوقفة مؤقتاً':'التقط النجوم قبل اختفائها';
+ if(paused){clearTimeout(spawnTimer);arena.querySelectorAll('.star').forEach(s=>s.style.animationPlayState='paused')}
+ else{arena.querySelectorAll('.star').forEach(s=>s.style.animationPlayState='running');spawnLoop()}
+}
+function endGame(){
+ clearTimers();playing=false;paused=false;
+ arena.querySelectorAll('.star').forEach(s=>s.remove());
+ const record=score>best;if(record){best=score;localStorage.setItem('star_hunt_best',best);$('best').textContent=best}
+ $('finalScore').textContent=score;
+ $('resultTitle').textContent=record?'رقم قياسي جديد!':'انتهت الجولة!';
+ $('recordText').textContent=record?'حققت أفضل نتيجة حتى الآن.':'أفضل نتيجة لك: '+best+' نقطة';
+ $('resultOverlay').classList.add('show');$('pauseBtn').textContent='Ⅱ إيقاف مؤقت';
+ tone(record?1040:440,.25,'triangle',.06);
+}
+function backToSetup(){
+ clearTimers();playing=false;paused=false;arena.querySelectorAll('.star,.burst,.float-score').forEach(e=>e.remove());$('resultOverlay').classList.remove('show');showScreen('setup');
+}
+$('startBtn').addEventListener('click',startGame);
+$('pauseBtn').addEventListener('click',pauseGame);
+$('restartBtn').addEventListener('click',startGame);
+$('againBtn').addEventListener('click',startGame);
+$('menuBtn').addEventListener('click',backToSetup);
+$('backBtn').addEventListener('click',backToSetup);
+updateSpeed();
+</script>
+</body>
+</html>
